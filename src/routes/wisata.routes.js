@@ -2,7 +2,6 @@ const express = require("express");
 const service = require("../services/wisata.service");
 const createCrudController = require("../controllers/crudFactory.controller");
 const validate = require("../middleware/validate.middleware");
-const { protect, authorize } = require("../middleware/auth.middleware");
 const { wisataSchema, wisataUpdateSchema } = require("../validators/wisata.validator");
 
 const router = express.Router();
@@ -12,8 +11,8 @@ router.get("/", ctrl.getAll);
 router.get("/slug/:slug", ctrl.getBySlug);
 router.get("/:id", ctrl.getById);
 
-router.post("/", protect, authorize("admin", "editor"), validate(wisataSchema), ctrl.create);
-router.put("/:id", protect, authorize("admin", "editor"), validate(wisataUpdateSchema), ctrl.update);
-router.delete("/:id", protect, authorize("admin"), ctrl.remove);
+router.post("/", validate(wisataSchema), ctrl.create);
+router.put("/:id", validate(wisataUpdateSchema), ctrl.update);
+router.delete("/:id", ctrl.remove);
 
 module.exports = router;
