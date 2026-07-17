@@ -66,8 +66,6 @@ model Desa {
   visi         String?
   misi         Json?
   aktif        Boolean? @default(true)
-  berita       Berita[]
-  budaya       Budaya[]
   event        Event[]
   galeri       Galeri[]
   umkm         Umkm[]
@@ -130,25 +128,6 @@ model Umkm {
   @@map("umkm")
 }
 
-model Berita {
-  id        Int       @id @default(autoincrement())
-  slug      String    @unique @db.VarChar(200)
-  judul     String    @db.VarChar(255)
-  kategori  String?   @db.VarChar(50)
-  ringkasan String?
-  isi       String?
-  foto      String?
-  penulis   String?   @db.VarChar(150)
-  tanggal   DateTime? @db.Date
-  status    String?   @db.VarChar(20)
-  featured  Boolean?  @default(false)
-  villageId Int?      @map("village_id")
-  desa      Desa?     @relation(fields: [villageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@index([tanggal(sort: Desc)], map: "idx_berita_tanggal")
-  @@index([villageId], map: "idx_berita_village")
-  @@map("berita")
-}
 
 model Event {
   id              Int       @id @default(autoincrement())
@@ -186,18 +165,24 @@ model Pupuk {
   @@map("pupuk")
 }
 
-model Budaya {
-  id        Int      @id @default(autoincrement())
-  judul     String   @db.VarChar(255)
-  deskripsi String?
-  foto      String?
-  villageId Int?     @map("village_id")
-  kategori  String?  @db.VarChar(50)
-  aktif     Boolean? @default(true)
-  desa      Desa?    @relation(fields: [villageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model LayananHukum {
+  id                       Int      @id @default(autoincrement())
+  namaFirma                String   @map("nama_firma") @db.VarChar(255)
+  foto                     String?
+  deskripsi                String?
+  alamat                   String
+  linkGmaps                String?  @map("link_gmaps")
+  noHp                     String?  @map("no_hp") @db.VarChar(30)
+  email                    String?  @db.VarChar(255)
 
-  @@index([villageId], map: "idx_budaya_village")
-  @@map("budaya")
+  jamOperasional           Json?    @map("jam_operasional")
+  bidangLayanan            Json?    @map("bidang_layanan")
+  namaAdvokat              String?  @map("nama_advokat") @db.VarChar(255)
+  persyaratanKonsultasi    Json?    @map("persyaratan_konsultasi")
+
+  aktif                    Boolean? @default(true)
+
+  @@map("LayananHukum")
 }
 
 model Galeri {
@@ -212,15 +197,4 @@ model Galeri {
   @@map("galeri")
 }
 
-model PesanKontak {
-  id      Int       @id @default(autoincrement())
-  nama    String    @db.VarChar(150)
-  email   String?   @db.VarChar(150)
-  telepon String?   @db.VarChar(50)
-  subjek  String?   @db.VarChar(255)
-  pesan   String?
-  tanggal DateTime? @db.Date
-  dibaca  Boolean?  @default(false)
 
-  @@map("pesan_kontak")
-}
