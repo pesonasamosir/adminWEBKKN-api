@@ -5,7 +5,9 @@ const validate = require("../middleware/validate.middleware");
 const { pupukSchema, pupukUpdateSchema } = require("../validators/pupuk.validator");
 
 const router = express.Router();
-const ctrl = createCrudController(service, ["kategori", "ketersediaan", "subsidi", "aktif"]);
+
+// Filter pencarian (query params) disesuaikan, sekarang hanya 'kategori'
+const ctrl = createCrudController(service, ["kategori"]);
 
 router.get("/", ctrl.getAll);
 router.get("/:id", ctrl.getById);

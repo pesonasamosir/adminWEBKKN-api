@@ -9,6 +9,7 @@ const eventRoutes = require("./event.routes");
 const pupukRoutes = require("./pupuk.routes");
 const galeriRoutes = require("./galeri.routes");
 const strukturRoutes = require("./struktur.routes");
+const profilKecamatanRoutes = require("./profil_kecamatan.route");
 
 const router = express.Router();
 
@@ -22,5 +23,6 @@ router.use("/event", eventRoutes);
 router.use("/pupuk", pupukRoutes);
 router.use("/galeri", galeriRoutes);
 router.use("/struktur", strukturRoutes);
+router.use("/profil-kecamatan", profilKecamatanRoutes);
 
 module.exports = router;
